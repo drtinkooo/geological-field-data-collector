@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geological Field Data Collector (Mini)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Geological Field Data Collector</h1>
+            <p>Simple tool for recording field observations</p>
+        </header>
+
+        <!-- Data Entry Form -->
+        <section class="form-section">
+            <h2>New Observation</h2>
+            <form id="observationForm">
+                <div class="form-group">
+                    <label for="obsId">Observation ID:</label>
+                    <input type="text" id="obsId" required placeholder="e.g., OBS-001">
+                </div>
+
+                <div class="form-group">
+                    <label for="rockType">Rock Type:</label>
+                    <input type="text" id="rockType" required placeholder="e.g., Granite, Basalt, Limestone">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="latitude">Latitude:</label>
+                        <input type="number" id="latitude" step="any" required placeholder="e.g., 40.7128">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="longitude">Longitude:</label>
+                        <input type="number" id="longitude" step="any" required placeholder="e.g., -74.0060">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes" rows="4" placeholder="Additional observations, descriptions, or context..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Observation</button>
+            </form>
+        </section>
+
+        <!-- Saved Observations Display -->
+        <section class="data-section">
+            <div class="section-header">
+                <h2>Saved Observations</h2>
+                <button id="clearBtn" class="btn btn-danger">Clear All Data</button>
+            </div>
+
+            <div class="table-container">
+                <table id="observationsTable">
+                    <thead>
+                        <tr>
+                            <th>Observation ID</th>
+                            <th>Rock Type</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+                <p id="noDataMessage" class="no-data">No observations recorded yet.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
